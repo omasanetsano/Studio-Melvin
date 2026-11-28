@@ -5,7 +5,7 @@ import Image from "next/image";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
-import { manhattan, portrait, site, whatsappLink } from "@/content/site";
+import { booking, manhattan, portrait, site, whatsappLink } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -27,7 +27,8 @@ export default async function Contact({ searchParams }: Props) {
           <h1>Let&apos;s make something worth remembering.</h1>
           <p className="lede">Photography bookings, commercial projects, brand collaborations, creative partnerships, studio hire and Photography Programme enquiries.</p>
           <div className="contact-direct">
-            <a className="button" href={whatsappLink("Hello Studio Melvin, ")} target="_blank" rel="noreferrer">WhatsApp {site.whatsappDisplay}</a>
+            <a className="button" href={booking.session} target="_blank" rel="noreferrer">Book a session</a>
+            <a className="button is-outline" href={whatsappLink("Hello Studio Melvin, ")} target="_blank" rel="noreferrer">WhatsApp {site.whatsappDisplay}</a>
             <a className="text-button" href={`mailto:${site.email}`}>{site.email}</a>
           </div>
           <div className="contact-socials">
@@ -52,7 +53,7 @@ export default async function Contact({ searchParams }: Props) {
           <p className="eyebrow">The studio</p>
           <h2>MANHATTAN</h2>
           <p>{manhattan.description}</p>
-          <a className="text-button" href={whatsappLink("Hello, I'd like to ask about booking MANHATTAN studio.")} target="_blank" rel="noreferrer">Ask about booking the studio <Arrow /></a>
+          <a className="button is-light" href={booking.studio} target="_blank" rel="noreferrer">Book the studio <Arrow /></a>
         </Reveal>
       </section>
       <SiteFooter />

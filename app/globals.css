@@ -297,3 +297,19 @@ p { margin: 0; }
 .back .arrow { margin: 0 .3em 0 0; }
 .social-link { display: inline-flex; align-items: center; gap: .45em; }
 .social-icon { flex: none; }
+
+/* Booking buttons and footer credits */
+.button.is-outline { background: transparent; color: var(--ink); border: 1px solid rgba(22, 20, 19, .3); }
+.button.is-outline:hover { background: var(--ink); color: var(--paper); }
+.button.is-light { background: var(--cream); color: var(--ink); }
+.button.is-light:hover { background: #fff; }
+.footer-credits { display: flex; justify-content: space-between; align-items: center; gap: 18px 32px; flex-wrap: wrap; padding: 22px 0; border-top: 1px solid rgba(243, 233, 218, .16); }
+.sponsor { display: inline-flex; align-items: center; gap: 14px; font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: rgba(243, 233, 218, .6); transition: color .2s; }
+.sponsor img { width: 112px; height: auto; opacity: .92; transition: opacity .2s; }
+.sponsor:hover { color: var(--cream); }
+.sponsor:hover img { opacity: 1; }
+.builder { font-size: 14px; color: rgba(243, 233, 218, .6); transition: color .2s; }
+.builder strong { font-weight: 500; color: var(--cream); border-bottom: 1px solid rgba(243, 233, 218, .35); padding-bottom: 1px; }
+.builder:hover { color: var(--cream); }
+.enquiry-hint { font-size: 15px; color: var(--muted); margin-top: -6px; }
+.enquiry-hint a { color: var(--maroon); border-bottom: 1px solid currentColor; }

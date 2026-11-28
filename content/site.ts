@@ -18,6 +18,17 @@ export const site = {
   ],
 } as const;
 
+// Online booking (BookDex): sessions with Melvin, and MANHATTAN studio hire.
+export const booking = {
+  session: "https://bookdexhub.com/studio-melvin-06dada",
+  studio: "https://bookdexhub.com/studio-melvin-54f20e",
+} as const;
+
+export const credits = {
+  sponsor: { name: "BookDex", href: "https://bookdexhub.com", logo: "/partners/bookdex-white.png" },
+  builder: { name: "Omasan Etsano", href: "https://omasan-etsano.vercel.app" },
+} as const;
+
 export const whatsappLink = (text?: string) =>
   `https://wa.me/${site.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 

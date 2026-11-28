@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { programme, site, whatsappLink, formatNaira } from "@/content/site";
+import { booking, programme, site, whatsappLink, formatNaira } from "@/content/site";
 
 // Enquiries are delivered to Melvin's WhatsApp: on submit the visitor's WhatsApp opens
 // with the enquiry written out, ready to send. Email is offered as an alternative.
@@ -60,6 +60,12 @@ export function EnquiryForm({ initialTopic }: { initialTopic?: string }) {
           {topics.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
         </select>
       </label>
+      {(topic === "booking" || topic === "studio") && (
+        <p className="enquiry-hint full">
+          You can also book online straight away:{" "}
+          <a href={topic === "studio" ? booking.studio : booking.session} target="_blank" rel="noreferrer">{topic === "studio" ? "book MANHATTAN studio" : "book a session"}</a>.
+        </p>
+      )}
       <label className="field"><span>Full name</span><input name="name" required autoComplete="name" /></label>
       <label className="field"><span>Email address</span><input name="email" type="email" required autoComplete="email" /></label>
       <label className="field"><span>Phone / WhatsApp</span><input name="phone" type="tel" required autoComplete="tel" inputMode="tel" /></label>
