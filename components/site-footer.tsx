@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { SocialIcon } from "@/components/social-icon";
-import { booking, collections, credits, nav, site, whatsappLink } from "@/content/site";
+import { Credits } from "@/components/credits";
+import { booking, collections, nav, site, whatsappLink } from "@/content/site";
 
 export function SiteFooter() {
   return (
@@ -30,15 +31,7 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
-      <div className="footer-credits">
-        <a href={credits.sponsor.href} target="_blank" rel="noreferrer" className="sponsor" aria-label="Sponsored by BookDex">
-          <span>Sponsored by</span>
-          <Image src={credits.sponsor.logo} alt="BookDex" width={627} height={144} />
-        </a>
-        <a href={credits.builder.href} target="_blank" rel="noreferrer" className="builder">
-          Website by <strong>{credits.builder.name}</strong>
-        </a>
-      </div>
+      <Credits className="footer-credits" />
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} Studio Melvin</span>
         <span>{site.location}</span>
