@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "nicole",
+    "title": "Nicole",
+    "folder": "03-collection-01-nicole",
+    "cover": "THM_8718-Edit-Edit.jpg",
+    "description": "",
+    "exclude": []
+  },
+  {
+    "slug": "bulls-eye",
+    "title": "Bulls-eye",
+    "folder": "04-collection-02-bulls-eye",
+    "cover": "THM_2884-Edit.jpg",
+    "description": "",
+    "exclude": []
+  },
+  {
+    "slug": "radiats-realm",
+    "title": "Radiats Realm",
+    "folder": "05-collection-03-radiats-realm",
+    "cover": "THM_5514-Edit.jpg",
+    "description": "",
+    "exclude": []
+  },
+  {
+    "slug": "tiana-africa",
+    "title": "Tiana Africa",
+    "folder": "06-collection-04-tiana-africa",
+    "cover": "MEL_5283-Edit.jpg",
+    "description": "",
+    "exclude": ["MEL_5177.jpg"]
+  },
+  {
+    "slug": "african-nectar",
+    "title": "African Nectar",
+    "folder": "07-collection-05-african-nectar",
+    "cover": "THM_9543-Edit.jpg",
+    "description": "",
+    "exclude": ["THM_9502.jpg"]
+  },
+  {
+    "slug": "christmas-cloth",
+    "title": "Christmas Cloth",
+    "folder": "08-collection-06-christmas-cloth",
+    "cover": "STM_5399-Edit.jpg",
+    "description": "",
+    "exclude": []
+  }
+]
