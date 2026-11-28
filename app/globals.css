@@ -287,3 +287,7 @@ p { margin: 0; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* Header backdrop: content scrolling underneath stays readable */
+.site-header { background: rgba(244, 242, 238, 0.86); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); border-bottom: 1px solid transparent; }
+.site-header.is-dark { background: rgba(96, 0, 1, 0.88); }
