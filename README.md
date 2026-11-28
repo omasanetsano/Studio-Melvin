@@ -42,11 +42,11 @@ Set these environment variables (locally in `.env.local`, and in Vercel → Sett
 
 | Variable | Example |
 |---|---|
-| `SMTP_HOST` | `smtp.mail.yahoo.com` (Yahoo) or `smtp.gmail.com` (Gmail) |
+| `SMTP_HOST` | `smtp.gmail.com` |
 | `SMTP_PORT` | `465` |
-| `SMTP_USER` | the sending mailbox, e.g. `toumiazoma@yahoo.com` |
+| `SMTP_USER` | the Gmail address that sends the emails |
 | `SMTP_PASS` | an **app password** for that mailbox (not the normal password) |
-| `MAIL_FROM` | optional, e.g. `Studio Melvin <toumiazoma@yahoo.com>` |
+| `MAIL_FROM` | optional, e.g. `Studio Melvin <address@gmail.com>` |
 | `ENQUIRY_TO` | optional, where enquiries go (defaults to the site email) |
 
 Without these, the form shows "Enquiries are temporarily unavailable" with the email address.

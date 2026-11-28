@@ -29,7 +29,7 @@ export default function About() {
               <a href={booking.session} target="_blank" rel="noreferrer">Book a session <Arrow /></a>
               <Link href="/contact#enquire">Send an enquiry <Arrow /></Link>
               <a href={`mailto:${site.email}`}>Email <Arrow /></a>
-              {site.socials.map((s) => <a key={s.href} href={s.href} target="_blank" rel="noreferrer" className="social-link"><SocialIcon name={s.label} />{s.label}</a>)}
+              {site.socials.map((s) => <a key={s.href} href={s.href} target="_blank" rel="noreferrer" className={`social-link ${s.label === "X" ? "icon-only" : ""}`} aria-label={s.label === "X" ? "Studio Melvin on X" : undefined}><SocialIcon name={s.label} />{s.label === "X" ? null : s.label}</a>)}
             </div>
           </Reveal>
         </div>

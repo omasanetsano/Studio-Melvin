@@ -353,3 +353,4 @@ p { margin: 0; }
 .enquiry .chip input[type="radio"]:checked::before { transform: scale(1); }
 .enquiry .chip:has(input:checked) { background: var(--maroon); color: var(--cream, #f4f2ee); border-color: var(--maroon); }
 .enquiry .chip input[type="radio"]:checked { border-color: var(--cream, #f4f2ee); color: var(--cream, #f4f2ee); }
+.social-link.icon-only { gap: 0; }

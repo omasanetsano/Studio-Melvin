@@ -69,7 +69,7 @@ export function SiteHeader() {
             <motion.div className="menu-foot" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>
               <span>{site.location}</span>
               <div>
-                {site.socials.map((s) => <a key={s.href} href={s.href} target="_blank" rel="noreferrer" className="social-link"><SocialIcon name={s.label} />{s.label}</a>)}
+                {site.socials.map((s) => <a key={s.href} href={s.href} target="_blank" rel="noreferrer" className={`social-link ${s.label === "X" ? "icon-only" : ""}`} aria-label={s.label === "X" ? "Studio Melvin on X" : undefined}><SocialIcon name={s.label} />{s.label === "X" ? null : s.label}</a>)}
                 <a href={`mailto:${site.email}`}>Email <Arrow /></a>
               </div>
             </motion.div>
