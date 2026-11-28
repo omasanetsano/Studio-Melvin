@@ -49,8 +49,8 @@ export default function Programme() {
           {instructor.paragraphs.map((t, i) => <Reveal key={i} delay={0.05 + i * 0.05}><p>{t}</p></Reveal>)}
           <Reveal delay={0.15}>
             <ul className="instructor-facts">
-              <li><strong>{instructor.since}</strong><span>Started in photography</span></li>
-              <li><strong>Class to studio</strong><span>Began as a student</span></li>
+              <li><strong>{instructor.since}</strong><span>Started in a photography class</span></li>
+              <li><strong>{instructor.now}</strong><span>CEO &amp; Creative Director, Studio Melvin</span></li>
             </ul>
           </Reveal>
         </div>
