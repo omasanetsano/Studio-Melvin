@@ -57,6 +57,26 @@ export const manhattan = {
   image: "STM_9065.jpg",
 };
 
+// Payment details sent in the confirmation email so people can secure their slot.
+// If any field is emptied, the email asks people to wait for payment details instead.
+// TODO(client): confirm the full account name (the transfer screen showed "Studio Melvin Impressions -").
+export const payment = {
+  bank: "Moniepoint MFB",
+  accountName: "Studio Melvin Impressions",
+  accountNumber: "6285307493",
+};
+
+// About the instructor, shown on the Photography Programme page.
+// DRAFT from what Melvin shared: started in 2017, little by little, beginning with a class.
+export const instructor = {
+  heading: "Learn from Melvin",
+  paragraphs: [
+    "Melvin's own journey in photography began in 2017, in a classroom. He started as a student, learning the camera, light and composition one lesson at a time.",
+    "Little by little, that practice grew into Studio Melvin, the MANHATTAN studio and now The Institute of Visual Arts. He teaches the way he learned: hands-on, step by step, with real shoots from early in the course.",
+  ],
+  since: "2017",
+};
+
 export const programme = {
   institute: "The Institute of Visual Arts by Studio Melvin",
   name: "Photography Programme",

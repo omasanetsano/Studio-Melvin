@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/reveal";
-import { about, booking, portrait, site, whatsappLink } from "@/content/site";
+import { about, booking, portrait, site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "About",
@@ -27,7 +27,7 @@ export default function About() {
           <Reveal delay={0.3}>
             <div className="about-links">
               <a href={booking.session} target="_blank" rel="noreferrer">Book a session <Arrow /></a>
-              <a href={whatsappLink("Hello Melvin, I'd like to talk about a project.")} target="_blank" rel="noreferrer">Enquire on WhatsApp <Arrow /></a>
+              <Link href="/contact#enquire">Send an enquiry <Arrow /></Link>
               <a href={`mailto:${site.email}`}>Email <Arrow /></a>
               {site.socials.map((s) => <a key={s.href} href={s.href} target="_blank" rel="noreferrer" className="social-link"><SocialIcon name={s.label} />{s.label}</a>)}
             </div>

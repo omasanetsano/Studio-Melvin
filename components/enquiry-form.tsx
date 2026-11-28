@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { booking, programme, site, whatsappLink, formatNaira } from "@/content/site";
+import { booking, programme, formatNaira } from "@/content/site";
 
-// Enquiries are delivered to Melvin's WhatsApp: on submit the visitor's WhatsApp opens
-// with the enquiry written out, ready to send. Email is offered as an alternative.
+// Enquiries are emailed to Studio Melvin, and the enquirer receives a confirmation
+// email (with payment details for bookings and programmes). See app/api/enquiry.
 const topics = [
-  { id: "core", label: `Core Photography Programme (${formatNaira(programme.packages[0].price)})`, programme: true },
-  { id: "video", label: `Video Specialist Programme (${formatNaira(programme.packages[1].price)})`, programme: true },
+  { id: "core", label: `Core Photography Programme (${formatNaira(programme.packages[0].price)})` },
+  { id: "video", label: `Video Specialist Programme (${formatNaira(programme.packages[1].price)})` },
   { id: "booking", label: "Photography booking" },
   { id: "commercial", label: "Commercial project" },
   { id: "collaboration", label: "Brand collaboration or creative partnership" },
@@ -18,36 +18,37 @@ type TopicId = (typeof topics)[number]["id"];
 
 export function EnquiryForm({ initialTopic }: { initialTopic?: string }) {
   const [topic, setTopic] = useState<TopicId>((topics.find((t) => t.id === initialTopic)?.id ?? "booking") as TopicId);
-  const [sent, setSent] = useState<{ wa: string; mail: string } | null>(null);
+  const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
+  const [error, setError] = useState("");
+  const [sentTo, setSentTo] = useState("");
   const isProgramme = topic === "core" || topic === "video";
 
-  function submit(e: React.FormEvent<HTMLFormElement>) {
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const t = topics.find((x) => x.id === topic)!;
-    const lines = [
-      `Hello Studio Melvin, I'd like to enquire about: ${t.label}.`,
-      "",
-      `Name: ${f.get("name")}`,
-      `Email: ${f.get("email")}`,
-      `Phone/WhatsApp: ${f.get("phone")}`,
-      ...(isProgramme ? [`Preferred format: ${f.get("format")}`] : []),
-      ...(f.get("message") ? ["", String(f.get("message"))] : []),
-    ];
-    const text = lines.join("\n");
-    const wa = whatsappLink(text);
-    const mail = `mailto:${site.email}?subject=${encodeURIComponent(`Enquiry: ${t.label}`)}&body=${encodeURIComponent(text)}`;
-    setSent({ wa, mail });
-    window.open(wa, "_blank", "noopener");
+    setError("");
+    setState("sending");
+    const form = e.currentTarget;
+    const body = Object.fromEntries(new FormData(form).entries());
+    try {
+      const res = await fetch("/api/enquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...body, topic }) });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.error || "Something went wrong. Please try again.");
+      setSentTo(String(body.email));
+      setState("sent");
+      form.reset();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+      setState("idle");
+    }
   }
 
-  if (sent) {
+  if (state === "sent") {
     return (
       <div className="enquiry-done" role="status">
-        <h3>Your WhatsApp message is ready.</h3>
-        <p>WhatsApp has opened with your enquiry written out. Press send there and it goes straight to Studio Melvin.</p>
-        <p>If WhatsApp didn&apos;t open, <a href={sent.wa} target="_blank" rel="noreferrer">open it here</a> or <a href={sent.mail}>send it by email instead</a>.</p>
-        <button className="text-button" onClick={() => setSent(null)}>Start another enquiry</button>
+        <h3>Thank you, your enquiry is in.</h3>
+        <p>We&apos;ve sent a confirmation to <strong>{sentTo}</strong>{isProgramme || topic === "booking" || topic === "studio" ? " with the details to secure your slot" : ""}. Studio Melvin will be in touch shortly.</p>
+        <p>Can&apos;t see it? Check your spam or promotions folder.</p>
+        <button className="text-button" onClick={() => setState("idle")}>Send another enquiry</button>
       </div>
     );
   }
@@ -56,19 +57,19 @@ export function EnquiryForm({ initialTopic }: { initialTopic?: string }) {
     <form className="enquiry" onSubmit={submit}>
       <label className="field full">
         <span>I&apos;m enquiring about</span>
-        <select name="topic" value={topic} onChange={(e) => setTopic(e.target.value as TopicId)}>
+        <select name="topicSelect" value={topic} onChange={(e) => setTopic(e.target.value as TopicId)}>
           {topics.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
         </select>
       </label>
       {(topic === "booking" || topic === "studio") && (
         <p className="enquiry-hint full">
-          You can also book online straight away:{" "}
-          <a href={topic === "studio" ? booking.studio : booking.session} target="_blank" rel="noreferrer">{topic === "studio" ? "book MANHATTAN studio" : "book a session"}</a>.
+          Prefer to pick a date yourself?{" "}
+          <a href={topic === "studio" ? booking.studio : booking.session} target="_blank" rel="noreferrer">{topic === "studio" ? "Book MANHATTAN studio online" : "Book a session online"}</a>.
         </p>
       )}
       <label className="field"><span>Full name</span><input name="name" required autoComplete="name" /></label>
       <label className="field"><span>Email address</span><input name="email" type="email" required autoComplete="email" /></label>
-      <label className="field"><span>Phone / WhatsApp</span><input name="phone" type="tel" required autoComplete="tel" inputMode="tel" /></label>
+      <label className="field"><span>Phone number</span><input name="phone" type="tel" required autoComplete="tel" inputMode="tel" /></label>
       {isProgramme && (
         <fieldset className="field formats">
           <legend>Preferred format</legend>
@@ -78,10 +79,13 @@ export function EnquiryForm({ initialTopic }: { initialTopic?: string }) {
         </fieldset>
       )}
       <label className="field full"><span>Message <i>(optional)</i></span><textarea name="message" rows={4} /></label>
+      {/* Honeypot for bots: hidden from people and screen readers */}
+      <input type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden className="hp" />
       <div className="enquiry-actions full">
-        <button type="submit" className="button">Send via WhatsApp</button>
-        <p>Opens WhatsApp with your enquiry ready to send to {site.whatsappDisplay}.</p>
+        <button type="submit" className="button" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Send enquiry"}</button>
+        <p>You&apos;ll receive a confirmation email straight away.</p>
       </div>
+      {error && <p className="enquiry-error full" role="alert">{error}</p>}
     </form>
   );
 }

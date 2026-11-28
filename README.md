@@ -33,3 +33,20 @@ The enquiry form opens WhatsApp with the enquiry written out, addressed to the n
 - Confirm Melvin's full name, then change `site.photographer`.
 - Have Melvin approve the draft bio in `content/site.ts`.
 - See `DISCOVERY.md` and `ASSET-INVENTORY.md` for open items.
+
+## Enquiry emails
+
+The contact form posts to `/api/enquiry`, which emails the enquiry to Studio Melvin and sends the
+enquirer a confirmation (with payment details from `content/site.ts` → `payment` for bookings and programmes).
+Set these environment variables (locally in `.env.local`, and in Vercel → Settings → Environment Variables):
+
+| Variable | Example |
+|---|---|
+| `SMTP_HOST` | `smtp.mail.yahoo.com` (Yahoo) or `smtp.gmail.com` (Gmail) |
+| `SMTP_PORT` | `465` |
+| `SMTP_USER` | the sending mailbox, e.g. `toumiazoma@yahoo.com` |
+| `SMTP_PASS` | an **app password** for that mailbox (not the normal password) |
+| `MAIL_FROM` | optional, e.g. `Studio Melvin <toumiazoma@yahoo.com>` |
+| `ENQUIRY_TO` | optional, where enquiries go (defaults to the site email) |
+
+Without these, the form shows "Enquiries are temporarily unavailable" with the email address.

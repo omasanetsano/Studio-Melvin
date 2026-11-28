@@ -5,7 +5,7 @@ import Image from "next/image";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
-import { booking, manhattan, portrait, site, whatsappLink } from "@/content/site";
+import { booking, manhattan, portrait, site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -28,7 +28,7 @@ export default async function Contact({ searchParams }: Props) {
           <p className="lede">Photography bookings, commercial projects, brand collaborations, creative partnerships, studio hire and Photography Programme enquiries.</p>
           <div className="contact-direct">
             <a className="button" href={booking.session} target="_blank" rel="noreferrer">Book a session</a>
-            <a className="button is-outline" href={whatsappLink("Hello Studio Melvin, ")} target="_blank" rel="noreferrer">WhatsApp {site.whatsappDisplay}</a>
+            <a className="button is-outline" href="#enquire">Send an enquiry</a>
             <a className="text-button" href={`mailto:${site.email}`}>{site.email}</a>
           </div>
           <div className="contact-socials">

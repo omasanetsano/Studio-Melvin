@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
-import { formatNaira, manhattan, portrait, programme } from "@/content/site";
+import { about, formatNaira, instructor, manhattan, portrait, programme } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Photography Programme",
@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 
 export default function Programme() {
   const studio = portrait(manhattan.image);
+  const me = portrait(about.portrait);
   return (
     <main className="page programme">
       <section className="programme-hero">
@@ -36,6 +37,23 @@ export default function Programme() {
       <section className="programme-about">
         <Reveal><h2>About the programme</h2></Reveal>
         <div>{programme.description.map((t, i) => <Reveal key={i} delay={i * 0.05}><p>{t}</p></Reveal>)}</div>
+      </section>
+
+      <section className="instructor" aria-labelledby="instructor-title">
+        <Reveal className="instructor-image">
+          <Image src={me.src} alt="Melvin, photographer and founder of Studio Melvin" width={me.width} height={me.height} sizes="(max-width: 900px) 100vw, 40vw" placeholder="blur" blurDataURL={me.blur} />
+        </Reveal>
+        <div className="instructor-copy">
+          <Reveal><p className="eyebrow">Your instructor</p></Reveal>
+          <Reveal><h2 id="instructor-title">{instructor.heading}</h2></Reveal>
+          {instructor.paragraphs.map((t, i) => <Reveal key={i} delay={0.05 + i * 0.05}><p>{t}</p></Reveal>)}
+          <Reveal delay={0.15}>
+            <ul className="instructor-facts">
+              <li><strong>{instructor.since}</strong><span>Started in photography</span></li>
+              <li><strong>Class to studio</strong><span>Began as a student</span></li>
+            </ul>
+          </Reveal>
+        </div>
       </section>
 
       <section className="curriculum" aria-labelledby="curriculum-title">

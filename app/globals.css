@@ -330,3 +330,18 @@ p { margin: 0; }
 .home-credits .sponsor span { font-size: 11px; }
 .home-credits .builder { font-size: 13px; }
 @media (max-width: 640px) { .home-credits { gap: 10px 16px; } .credits-dot { display: none; } }
+
+/* Instructor (programme page) */
+.instructor { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(24px, 6vw, 100px); align-items: center; padding: clamp(60px, 10vh, 120px) var(--gutter); border-top: 1px solid var(--line); }
+.instructor-image img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.instructor-copy h2 { font-size: clamp(32px, 4vw, 56px); font-weight: 400; letter-spacing: -0.02em; margin: 8px 0 24px; }
+.instructor-copy p:not(.eyebrow) { font-size: clamp(17px, 1.35vw, 20px); margin-bottom: 1.1em; max-width: 620px; }
+.instructor-facts { display: flex; gap: 40px; list-style: none; padding: 20px 0 0; margin: 12px 0 0; border-top: 1px solid var(--line); }
+.instructor-facts strong { display: block; font-size: clamp(24px, 2.4vw, 34px); font-weight: 400; color: var(--maroon); }
+.instructor-facts span { font-size: 13px; opacity: .7; }
+@media (max-width: 900px) { .instructor { grid-template-columns: 1fr; } }
+
+/* Enquiry form states */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.enquiry-error { color: #A40003; font-size: 14px; margin: 4px 0 0; }
+.enquiry .button[disabled] { opacity: .7; cursor: progress; }
