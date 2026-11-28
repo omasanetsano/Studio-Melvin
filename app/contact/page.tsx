@@ -1,3 +1,4 @@
+import { SocialIcon } from "@/components/social-icon";
 import { Arrow } from "@/components/arrow";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -30,7 +31,7 @@ export default async function Contact({ searchParams }: Props) {
             <a className="text-button" href={`mailto:${site.email}`}>{site.email}</a>
           </div>
           <div className="contact-socials">
-            {site.socials.map((s) => <a key={s.href} href={s.href} target="_blank" rel="noreferrer">{s.label} <Arrow /></a>)}
+            {site.socials.map((s) => <a key={s.href} href={s.href} target="_blank" rel="noreferrer" className="social-link"><SocialIcon name={s.label} />{s.label}</a>)}
           </div>
         </div>
         <div className="contact-portrait">

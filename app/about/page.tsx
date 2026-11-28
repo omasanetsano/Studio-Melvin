@@ -1,3 +1,4 @@
+import { SocialIcon } from "@/components/social-icon";
 import { Arrow } from "@/components/arrow";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -27,7 +28,7 @@ export default function About() {
             <div className="about-links">
               <a href={whatsappLink("Hello Melvin, I'd like to talk about a project.")} target="_blank" rel="noreferrer">Enquire on WhatsApp <Arrow /></a>
               <a href={`mailto:${site.email}`}>Email <Arrow /></a>
-              {site.socials.map((s) => <a key={s.href} href={s.href} target="_blank" rel="noreferrer">{s.label} <Arrow /></a>)}
+              {site.socials.map((s) => <a key={s.href} href={s.href} target="_blank" rel="noreferrer" className="social-link"><SocialIcon name={s.label} />{s.label}</a>)}
             </div>
           </Reveal>
         </div>

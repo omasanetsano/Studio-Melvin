@@ -1,3 +1,4 @@
+import { SocialIcon } from "@/components/social-icon";
 import { Arrow } from "@/components/arrow";
 import Link from "next/link";
 import { CurvedGallery } from "@/components/curved-gallery";
@@ -12,7 +13,7 @@ export default function Home() {
         <Link href="/portfolio">Portfolio <Arrow /></Link>
         <Link href="/programme">Photography Programme <Arrow /></Link>
         <Link href="/about">About <Arrow /></Link>
-        <a href={site.socials[0].href} target="_blank" rel="noreferrer">Instagram <Arrow /></a>
+        <a href={site.socials[0].href} target="_blank" rel="noreferrer" className="social-link"><SocialIcon name="Instagram" />Instagram</a>
       </nav>
     </main>
   );

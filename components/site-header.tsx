@@ -1,5 +1,6 @@
 "use client";
 
+import { SocialIcon } from "@/components/social-icon";
 import Link from "next/link";
 import { Arrow } from "@/components/arrow";
 import Image from "next/image";
@@ -68,7 +69,7 @@ export function SiteHeader() {
             <motion.div className="menu-foot" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>
               <span>{site.location}</span>
               <div>
-                {site.socials.map((s) => <a key={s.href} href={s.href} target="_blank" rel="noreferrer">{s.label} <Arrow /></a>)}
+                {site.socials.map((s) => <a key={s.href} href={s.href} target="_blank" rel="noreferrer" className="social-link"><SocialIcon name={s.label} />{s.label}</a>)}
                 <a href={`mailto:${site.email}`}>Email <Arrow /></a>
               </div>
             </motion.div>

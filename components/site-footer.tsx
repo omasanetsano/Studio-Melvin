@@ -1,3 +1,4 @@
+import { SocialIcon } from "@/components/social-icon";
 import Link from "next/link";
 import Image from "next/image";
 import { collections, nav, site, whatsappLink } from "@/content/site";
@@ -23,7 +24,7 @@ export function SiteFooter() {
             <h2>Contact</h2>
             <a href={whatsappLink()} target="_blank" rel="noreferrer">WhatsApp</a>
             <a href={`mailto:${site.email}`}>Email</a>
-            {site.socials.map((s) => <a key={s.href} href={s.href} target="_blank" rel="noreferrer">{s.label}</a>)}
+            {site.socials.map((s) => <a key={s.href} href={s.href} target="_blank" rel="noreferrer" className="social-link"><SocialIcon name={s.label} />{s.label}</a>)}
           </div>
         </div>
       </div>

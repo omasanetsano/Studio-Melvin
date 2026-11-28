@@ -295,3 +295,5 @@ p { margin: 0; }
 .arrow { display: inline-block; vertical-align: 0.05em; margin-left: 0.15em; }
 .lightbox-nav, .curved-caption button { display: grid; place-items: center; }
 .back .arrow { margin: 0 .3em 0 0; }
+.social-link { display: inline-flex; align-items: center; gap: .45em; }
+.social-icon { flex: none; }
