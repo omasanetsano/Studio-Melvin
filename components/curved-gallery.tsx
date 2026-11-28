@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Arrow } from "@/components/arrow";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -131,13 +132,13 @@ export function CurvedGallery({ collections }: { collections: Collection[] }) {
         </div>
       </div>
       <div className="curved-caption" aria-live="polite">
-        <button onClick={() => go(-1)} aria-label="Previous collection">←</button>
+        <button onClick={() => go(-1)} aria-label="Previous collection"><Arrow dir="left" size="18px" /></button>
         <Link href={`/portfolio/${current.slug}`}>
           <small>{current.number} / {String(collections.length).padStart(2, "0")}</small>
           <strong>{current.title}</strong>
           <em>View collection</em>
         </Link>
-        <button onClick={() => go(1)} aria-label="Next collection">→</button>
+        <button onClick={() => go(1)} aria-label="Next collection"><Arrow dir="right" size="18px" /></button>
       </div>
     </section>
   );

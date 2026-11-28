@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import { Arrow } from "@/components/arrow";
 import { notFound } from "next/navigation";
 import { CollectionGallery } from "@/components/collection-gallery";
 import { SiteFooter } from "@/components/site-footer";
@@ -36,7 +37,7 @@ export default async function CollectionPage({ params }: Props) {
   return (
     <main className="page collection">
       <header className="collection-head">
-        <Link href="/portfolio" className="back">← All collections</Link>
+        <Link href="/portfolio" className="back"><Arrow dir="left" size="0.8em" /> All collections</Link>
         <div className="collection-title">
           <span>{c.number} / {String(collections.length).padStart(2, "0")}</span>
           <h1>{c.title}</h1>

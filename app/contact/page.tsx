@@ -1,3 +1,4 @@
+import { Arrow } from "@/components/arrow";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { EnquiryForm } from "@/components/enquiry-form";
@@ -29,7 +30,7 @@ export default async function Contact({ searchParams }: Props) {
             <a className="text-button" href={`mailto:${site.email}`}>{site.email}</a>
           </div>
           <div className="contact-socials">
-            {site.socials.map((s) => <a key={s.href} href={s.href} target="_blank" rel="noreferrer">{s.label} ↗</a>)}
+            {site.socials.map((s) => <a key={s.href} href={s.href} target="_blank" rel="noreferrer">{s.label} <Arrow /></a>)}
           </div>
         </div>
         <div className="contact-portrait">
@@ -50,7 +51,7 @@ export default async function Contact({ searchParams }: Props) {
           <p className="eyebrow">The studio</p>
           <h2>MANHATTAN</h2>
           <p>{manhattan.description}</p>
-          <a className="text-button" href={whatsappLink("Hello, I'd like to ask about booking MANHATTAN studio.")} target="_blank" rel="noreferrer">Ask about booking the studio ↗</a>
+          <a className="text-button" href={whatsappLink("Hello, I'd like to ask about booking MANHATTAN studio.")} target="_blank" rel="noreferrer">Ask about booking the studio <Arrow /></a>
         </Reveal>
       </section>
       <SiteFooter />

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Arrow } from "@/components/arrow";
 import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Photo } from "@/content/site";
@@ -59,8 +60,8 @@ export function CollectionGallery({ title, photos }: { title: string; photos: Ph
                 <Image src={photo.src} alt={`${title}, photograph ${open! + 1}`} fill sizes="100vw" quality={85} placeholder="blur" blurDataURL={photo.blur} style={{ objectFit: "contain" }} />
               </motion.div>
             </AnimatePresence>
-            <button className="lightbox-nav prev" onClick={() => move(-1)} aria-label="Previous photograph">←</button>
-            <button className="lightbox-nav next" onClick={() => move(1)} aria-label="Next photograph">→</button>
+            <button className="lightbox-nav prev" onClick={() => move(-1)} aria-label="Previous photograph"><Arrow dir="left" size="20px" /></button>
+            <button className="lightbox-nav next" onClick={() => move(1)} aria-label="Next photograph"><Arrow dir="right" size="20px" /></button>
           </motion.div>
         )}
       </AnimatePresence>

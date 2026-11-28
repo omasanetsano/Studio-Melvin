@@ -1,3 +1,4 @@
+import { Arrow } from "@/components/arrow";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -24,9 +25,9 @@ export default function About() {
           {about.paragraphs.map((t, i) => <Reveal key={i} delay={0.14 + i * 0.06}><p className="about-text">{t}</p></Reveal>)}
           <Reveal delay={0.3}>
             <div className="about-links">
-              <a href={whatsappLink("Hello Melvin, I'd like to talk about a project.")} target="_blank" rel="noreferrer">Enquire on WhatsApp ↗</a>
-              <a href={`mailto:${site.email}`}>Email ↗</a>
-              {site.socials.map((s) => <a key={s.href} href={s.href} target="_blank" rel="noreferrer">{s.label} ↗</a>)}
+              <a href={whatsappLink("Hello Melvin, I'd like to talk about a project.")} target="_blank" rel="noreferrer">Enquire on WhatsApp <Arrow /></a>
+              <a href={`mailto:${site.email}`}>Email <Arrow /></a>
+              {site.socials.map((s) => <a key={s.href} href={s.href} target="_blank" rel="noreferrer">{s.label} <Arrow /></a>)}
             </div>
           </Reveal>
         </div>

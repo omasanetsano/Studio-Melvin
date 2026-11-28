@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Arrow } from "@/components/arrow";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
@@ -67,8 +68,8 @@ export function SiteHeader() {
             <motion.div className="menu-foot" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>
               <span>{site.location}</span>
               <div>
-                {site.socials.map((s) => <a key={s.href} href={s.href} target="_blank" rel="noreferrer">{s.label} ↗</a>)}
-                <a href={`mailto:${site.email}`}>Email ↗</a>
+                {site.socials.map((s) => <a key={s.href} href={s.href} target="_blank" rel="noreferrer">{s.label} <Arrow /></a>)}
+                <a href={`mailto:${site.email}`}>Email <Arrow /></a>
               </div>
             </motion.div>
           </motion.div>

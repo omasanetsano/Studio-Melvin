@@ -8,3 +8,5 @@ next-env.d.ts
 # Originals stay local; optimised copies live in public/
 assets/
 _incoming/
+
+.vercel
