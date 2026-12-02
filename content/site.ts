@@ -9,7 +9,7 @@ export const site = {
   photographer: "Melvin",
   location: "Abuja, Nigeria",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-  email: "toumiazoma@yahoo.com",
+  email: "themelvin.a@gmail.com",
   whatsapp: "2348174519586", // international format, digits only
   whatsappDisplay: "+234 817 451 9586",
   socials: [
