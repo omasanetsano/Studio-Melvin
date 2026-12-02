@@ -22,11 +22,13 @@ const topics: Record<string, { label: string; pay: boolean; amount?: number }> =
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 const clean = (v: unknown, max = 2000) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
+const LOGO = `${site.url.includes("localhost") ? "https://studio-melvin.vercel.app" : site.url}/brand/wordmark-white.png`;
+
 function shell(title: string, body: string) {
   return `<!doctype html><html><body style="margin:0;background:#f4f2ee;font-family:Helvetica,Arial,sans-serif;color:#1b1b1b">
   <table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f2ee;padding:32px 12px"><tr><td align="center">
   <table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff">
-    <tr><td style="background:#600001;padding:22px 28px;color:#ffffff;font-size:13px;letter-spacing:3px;font-weight:bold">STUDIO MELVIN</td></tr>
+    <tr><td style="background:#600001;padding:24px 28px"><img src="${LOGO}" alt="STUDIO MELVIN" width="200" style="display:block;border:0;width:200px;max-width:100%;height:auto"></td></tr>
     <tr><td style="padding:32px 28px 8px"><h1 style="margin:0 0 16px;font-size:24px;font-weight:600;color:#600001">${title}</h1>${body}</td></tr>
     <tr><td style="padding:24px 28px 28px;font-size:12px;color:#777;border-top:1px solid #eee">Studio Melvin · ${esc(site.location)} · <a href="mailto:${site.email}" style="color:#A40003">${site.email}</a></td></tr>
   </table></td></tr></table></body></html>`;
